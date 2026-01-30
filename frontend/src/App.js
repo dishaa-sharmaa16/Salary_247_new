@@ -60,7 +60,35 @@ const Home = () => {
                 Apply Now
               </Button>
             </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              className="md:hidden p-2 text-gray-700 hover:text-orange-500 transition-colors"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              data-testid="mobile-menu-button"
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
+
+          {/* Mobile Menu */}
+          {mobileMenuOpen && (
+            <div className="md:hidden py-4 border-t border-gray-200" data-testid="mobile-menu">
+              <div className="flex flex-col space-y-4">
+                <a href="#" className="text-gray-700 hover:text-orange-500 font-medium transition-colors px-4" data-testid="mobile-nav-home">Home</a>
+                <a href="#" className="text-gray-700 hover:text-orange-500 font-medium transition-colors px-4" data-testid="mobile-nav-about">About</a>
+                <a href="#" className="text-gray-700 hover:text-orange-500 font-medium transition-colors px-4" data-testid="mobile-nav-contact">Contact</a>
+                <div className="px-4">
+                  <Button 
+                    className="w-full bg-gradient-to-r from-orange-500 to-orange-600 hover:from-orange-600 hover:to-orange-700 text-white px-6 py-2 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
+                    data-testid="mobile-nav-apply-now-button"
+                  >
+                    Apply Now
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </nav>
 
