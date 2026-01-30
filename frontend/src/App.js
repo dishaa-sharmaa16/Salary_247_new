@@ -12,6 +12,7 @@ const API = `${BACKEND_URL}/api`;
 const Home = () => {
   const [mobileNumber, setMobileNumber] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleApplyNow = async (e) => {
     e.preventDefault();
